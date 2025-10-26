@@ -1,0 +1,59 @@
+<div class="mainform">
+    <div>
+        <label>Name</label>
+        <input type="text" placeholder="name" [(ngModel)]="name" name="name">
+        <p *ngIf="name && name?.length  < 3" [ngStyle]="{'color': 'red'}">Name should be bigger then 3 words</p>
+        {{name}}
+    </div>
+    <div>
+        <label>Email</label>
+         <input 
+      type="email" 
+      placeholder="Enter your email"
+      name="email"
+      [(ngModel)]="email"
+      email
+      #emailRef="ngModel"
+    >
+        <div *ngIf="emailRef.invalid && emailRef.touched" style="color: red;">
+      <div *ngIf="emailRef.errors?.['required']">Email is required.</div>
+      <div *ngIf="emailRef.errors?.['email']">Please enter a valid email address.</div>
+    </div>
+
+    <!-- Display typed email -->
+    <p>Your email: {{ email }}</p>
+    </div>
+    <div>
+        <label>Product Rating</label>
+        <select [(ngModel)]="ratings" name="ratings">
+            <option value="1" id="one"> one Star</option>
+            <option value="2" id="two"> Two Star</option>
+            <option value="3" id="three"> three Star</option>
+            <option value="4" id="four"> four Star</option>
+            <option value="5" id="five"> five Star</option>
+        </select>
+        {{ratings}}
+    </div>
+    <div>
+        <label>Would you recommend?</label>
+        <div class="d-flex fap-3 radio-wrap">
+            <input type="radio" name="recommend" value="Yes" [(ngModel)]="recommend">
+            <input type="radio" name="recommend" value="No" [(ngModel)]="recommend">
+        </div>
+        {{recommend}}
+    </div>
+    <div>
+        <label>Comments</label>
+        <input type="text" name="comments" [(ngModel)]="comments">
+        {{comments}}
+    </div>
+    <div>
+        <label>Check terms & conditions</label>
+        <input type="checkbox" [(ngModel)]="privayPolicy" name="privayPolicy">
+        {{privayPolicy}}
+    </div>
+    <div>
+        <button class="btn" [ngStyle]="{'cursor': 'pointer'}"
+        [class.disable]="!name || !email || emailRef.errors?.['email'] || !ratings || !recommend || !comments || !privayPolicy" (click)="submitForm();">Submit</button>
+    </div>
+</div>
