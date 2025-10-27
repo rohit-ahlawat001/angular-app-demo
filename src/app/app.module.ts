@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms'; // 👈 Import this!
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { ToastrModule } from 'ngx-toastr';
 
 @NgModule({
   declarations: [
@@ -12,7 +13,8 @@ import { AppComponent } from './app.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+     ToastrModule.forRoot(),
   ],
   providers: [],
   bootstrap: [AppComponent]

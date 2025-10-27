@@ -1,4 +1,4 @@
-<div class="mainform">
+<!-- <div class="mainform">
     <div>
         <label>Name</label>
         <input type="text" placeholder="name" [(ngModel)]="name" name="name">
@@ -20,7 +20,6 @@
       <div *ngIf="emailRef.errors?.['email']">Please enter a valid email address.</div>
     </div>
 
-    <!-- Display typed email -->
     <p>Your email: {{ email }}</p>
     </div>
     <div>
@@ -56,4 +55,77 @@
         <button class="btn" [ngStyle]="{'cursor': 'pointer'}"
         [class.disable]="!name || !email || emailRef.errors?.['email'] || !ratings || !recommend || !comments || !privayPolicy" (click)="submitForm();">Submit</button>
     </div>
-</div>
+</div> -->
+<ng-container *ngIf="!loginScreen">
+    <div class="loginFormWrapper mainform">
+       <div>
+        <label>User Name</label>
+        <input type="text" name="username" [(ngModel)]="username" placeholder="enter name">
+        <div *ngIf="username && username?.length < 3" class="mt-1" [ngStyle]="{'color': 'red', 'font-size': '12px'}">name should be bigger than 3</div>
+       </div>
+       <div>
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" email #emailRef="ngModel" name="email" placeholder="enter email"> 
+         <div *ngIf="emailRef.errors?.['email']" [ngStyle]="{'color': 'red', 'font-size': '12px'}">Please enter a valid email address.</div>
+       </div>
+       <div>
+        <label> Password</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="enter password">
+          <div *ngIf="password && password?.length < 6" class="mt-1" [ngStyle]="{'color': 'red', 'font-size': '12px'}">Password should be bigger than 6</div>
+       </div>
+       <div>
+        <label> Confirm Password</label>
+        <input type="password" [(ngModel)]="confirmpassword" name="confirmpassword" placeholder="enter confirm password">
+         <div *ngIf="confirmpassword && confirmpassword != password" [ngStyle]="{'color': 'red', 'font-size': '12px'}">Password not Match</div>
+       </div>
+        <div>
+        <label> Gender</label>
+        <div class="d-flex align-items-center radio-wrap">
+            <input type="radio" [(ngModel)]="gender" name="gender" value="male">
+            <input type="radio" [(ngModel)]="gender" name="gender" value="female">
+            <input type="radio" [(ngModel)]="gender" name="gender" value="others">
+        </div>
+       </div>
+        <div>
+        <label> Skills</label>
+        <div class="d-flex align-items-center radio-wrap">
+            <input type="checkbox" [(ngModel)]="skillA" name="skill" value="angular">
+            <input type="checkbox" [(ngModel)]="skillR" name="skill" value="react">
+            <input type="checkbox" [(ngModel)]="skillV" name="skill" value="vue">
+        </div>
+       </div>
+         <div>
+        <label>Country</label>
+            <select [(ngModel)]="country" name="country">
+                <option value="India" id="1">India</option>
+                <option value="Russia" id="2">Russia</option>
+                  <option value="China" id="3">China</option>
+                  <option value="USA " id="4">USA</option>
+            </select>
+       </div>
+        <div>
+        <label> Terms & Conditions</label>
+            <input type="checkbox" [(ngModel)]="termsConditions" name="termsConditions" value="termsConditions">
+        </div>
+         <div>
+        <button class="btn" [ngStyle]="{'cursor': 'pointer'}"
+        [class.disable]="!username || !email || !password || !confirmpassword || !gender || (!skillA && !skillR && !skillV) || !country || !termsConditions" (click)="loginSignUP();">SignUP</button>
+    </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="loginScreen">
+      <div class="loginsuccessful">
+        <div class="animation-ctn">
+    <div class="icon icon--order-success svg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="154px" height="154px">
+        <g fill="none" stroke="#22AE73" stroke-width="2">
+          <circle cx="77" cy="77" r="72" style="stroke-dasharray:480px, 480px; stroke-dashoffset: 960px;"></circle>
+          <circle id="colored" fill="#22AE73" cx="77" cy="77" r="72" style="stroke-dasharray:480px, 480px; stroke-dashoffset: 960px;"></circle>
+          <polyline class="st0" stroke="#fff" stroke-width="10" points="43.5,77.8 63.7,97.9 112.2,49.4 " style="stroke-dasharray:100px, 100px; stroke-dashoffset: 200px;" />
+        </g>
+      </svg>
+    </div>
+    <h1>Successfully Logged In</h1>
+  </div>
+      </div>
+</ng-container>
